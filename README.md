@@ -1,56 +1,89 @@
-# Welcome to your Expo app 👋
+# App Contatos
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicação mobile de gerenciamento de contatos desenvolvida com React Native e Expo, consumindo a API JSONPlaceholder e utilizando Supabase como banco de dados.
 
-## Get started
+## 👨‍💻 Autor
 
-1. Install dependencies
+Gabriel Cassimiro
 
-   ```bash
-   npm install
-   ```
+## 🚀 Tecnologias
 
-2. Start the app
+- [React Native](https://reactnative.dev/)
+- [Expo](https://expo.dev/)
+- [Expo Router](https://expo.github.io/router/)
+- [Supabase](https://supabase.com/)
+- [JSONPlaceholder API](https://jsonplaceholder.typicode.com/)
+- TypeScript
 
-   ```bash
-   npx expo start
-   ```
+## 📁 Estrutura de Pastas
+app-contatos/
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx        # Layout raiz com navegação Stack
+│   │   ├── index.tsx          # Rota principal
+│   │   └── add-contact.tsx    # Rota de adicionar contato
+│   ├── screens/
+│   │   ├── HomeScreen.tsx     # Tela de listagem de contatos
+│   │   └── AddContactScreen.tsx # Tela de cadastro de contato
+│   ├── components/
+│   │   └── ContactCard.tsx    # Componente reutilizável de card
+│   └── lib/
+│       └── supabase.ts        # Configuração do cliente Supabase
+├── app.json
+├── package.json
+└── README.md
 
-In the output, you'll find options to open the app in a
+## ⚙️ Funcionalidades
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Listagem de contatos consumindo a API REST JSONPlaceholder
+- Cadastro de novos contatos salvos no Supabase
+- Exibição unificada de contatos da API e do banco de dados
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Como rodar localmente
 
-## Get a fresh project
+### Pré-requisitos
 
-When you're ready, run:
+- Node.js 20+
+- npm
+- Expo Go instalado no celular (opcional)
 
+### Passos
+
+1. Clone o repositório:
 ```bash
-npm run reset-project
+git clone <url-do-repositorio>
+cd app-contatos
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Instale as dependências:
+```bash
+npm install
+```
 
-### Other setup steps
+3. Configure as variáveis do Supabase em `src/lib/supabase.ts`:
+```ts
+const SUPABASE_URL = "sua_url_aqui";
+const SUPABASE_ANON_KEY = "sua_chave_anon_aqui";
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+4. Inicie o projeto:
+```bash
+npx expo start
+```
 
-## Learn more
+## 🗄️ Banco de Dados
 
-To learn more about developing your project with Expo, look at the following resources:
+Tabela `contacts` no Supabase:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Coluna | Tipo |
+|--------|------|
+| id | int8 (PK) |
+| name | text |
+| email | text |
+| created_at | timestamptz |
 
-## Join the community
+## 📦 Build de Produção
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
